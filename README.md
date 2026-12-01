@@ -28,6 +28,8 @@ Given a movie the user likes, the app recommends the top 5 most similar movies i
 4. **Predictive Modeling** — Builds a user-item matrix with Pandas, then computes an **item-based Cosine Similarity matrix** using scikit-learn to power collaborative filtering.
 5. **Real-Time Interface** — A Streamlit app lets users pick a movie from a dropdown and instantly see the top 5 recommendations, with similarity scores and a plain-English explanation of why each one was chosen.
 
+📓 See [`eda_notebook.ipynb`](eda_notebook.ipynb) for the step-by-step EDA, data cleaning, and model-building walkthrough.
+
 ---
 
 ## 🛠️ Tech Stack
@@ -88,4 +90,4 @@ Each movie is represented as a vector of how every user rated it. **Cosine simil
 
 ## 👤 Author
 
-Built by Rida Almas as a portfolio project demonstrating SQL, Python, and applied machine learning for analyst/consulting roles.
+Built by Rida Almas as a portfolio project demonstrating SQL, Python, and applied machine learning.
