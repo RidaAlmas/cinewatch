@@ -2,7 +2,7 @@
 
 An end-to-end movie recommendation engine built to demonstrate a full analytics pipeline — from relational data modeling in SQL through predictive modeling with collaborative filtering, delivered as a live, interactive web app.
 
-🔗 **Live demo:** [ridaalmas-movie-recommendation-system.streamlit.app](https://ridaalmas-movie-recommendation-system.streamlit.app)
+🔗 **Live demo:** [movie-recommendation-system-rida.streamlit.app](https://ridaalmas-movie-recommendation-system.streamlit.app)
 
 ---
 
