@@ -4,6 +4,12 @@ An end-to-end movie recommendation engine built to demonstrate a full analytics 
 
 🔗 **Live demo:** [movie-recommendation-system-rida.streamlit.app](https://movie-recommendation-system-rida.streamlit.app/)
 
+### 📸 Live demo preview
+
+<img width="955" height="388" alt="recommendation results" src="https://github.com/user-attachments/assets/07402246-f7d6-42be-979e-b2873e14d5ef" />
+
+<img width="960" height="391" alt="the similarity matrix" src="https://github.com/user-attachments/assets/3abb87ed-a477-4292-8950-9ecad515c929" />
+
 ---
 
 ## 📌 Overview
