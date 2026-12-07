@@ -498,7 +498,7 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information
 
 Project link: <https://github.com/RidaAlmas/movie-recommendation-system>
 
-Live demo: <https://movie-recommendation-system-rida.streamlit.app>
+Live demo: <https://cinematch-rida.streamlit.app/>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
