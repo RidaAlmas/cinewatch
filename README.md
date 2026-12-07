@@ -494,10 +494,10 @@ Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information
 **Rida Almas**
 
 - GitHub: [@RidaAlmas](https://github.com/RidaAlmas)
-- LinkedIn: [YOUR LINKEDIN URL](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE)
-- Email: your.email@example.com
+- LinkedIn: [https://www.linkedin.com/in/rida-almas/](www.linkedin.com/in/rida-almas/)
 
 Project link: <https://github.com/RidaAlmas/movie-recommendation-system>
+
 Live demo: <https://movie-recommendation-system-rida.streamlit.app>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
