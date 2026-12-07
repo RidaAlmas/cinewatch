@@ -19,7 +19,7 @@
     <br />
     <a href="#about-the-project"><strong>Explore the project »</strong></a>
     <br /><br />
-    <a href="https://movie-recommendation-system-rida.streamlit.app"><strong>▶ View Live Demo</strong></a>
+    <a href="https://cinematch-rida.streamlit.app/"><strong>▶ View Live Demo</strong></a>
     ·
     <a href="https://github.com/RidaAlmas/movie-recommendation-system/issues/new?labels=bug">Report Bug</a>
     ·
