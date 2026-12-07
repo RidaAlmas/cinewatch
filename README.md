@@ -196,7 +196,7 @@ flowchart LR
 1. Each movie is represented as a vector of how every viewer rated it.
 2. Cosine similarity measures the **angle** between two movie vectors:
 
-$$\cos(\theta) = \frac{A \cdot B}{\lVert A \rVert \, \lVert B \rVert}$$
+$$\cos(\theta) = \frac{A \cdot B}{\lVert A \rVert \lVert B \rVert}$$
 
 3. For a chosen movie, all other movies are ranked by similarity and the top 5 are returned.
 4. **Explanation layer:** for each recommendation the app reports how many viewers who rated the picked movie
@@ -215,6 +215,8 @@ volume, so it copes better with sparse data where some titles simply have more r
 
 ## What the App Shows
 
+### 🎟️ Personalised recommendations
+
 ![Recommendations](images/recommendations.png)
 
 | Tab | Contents |
@@ -224,10 +226,31 @@ volume, so it copes better with sparse data where some titles simply have more r
 | 📊 **Box Office Analytics** | Average rating by genre, rating distribution, catalog size by platform, top-rated leaderboard and a movie-to-movie similarity heatmap. |
 | 🛠️ **Behind the Scenes** | Pipeline overview, the exact SQL queries, the user-item matrix and the similarity matrix. |
 
-**Sidebar "Projection Booth":** filter recommendations by streaming platform, minimum average rating and
-same-genre-only, plus a live **data-quality log** (rows removed at each cleaning step).
+### 🎛️ Filters: the "Projection Booth"
+
+Filter recommendations by streaming platform, minimum average rating and same-genre-only. A live
+**data-quality log** shows how many rows were removed at each cleaning step.
+
+![Filters](images/filter.png)
+
+### 🍿 Poster wall
+
+Every title in the catalog as a generated poster with star rating and streaming badges, filterable by genre.
+
+![Catalog](images/catalog.png)
+
+### 📊 Box office analytics
+
+Charts built from SQL results: ratings by genre, rating distribution, catalog size by platform, a leaderboard,
+and the movie-to-movie similarity heatmap that is the model's output.
 
 ![Analytics](images/analytics.png)
+
+### 🛠️ Behind the scenes: SQL and pipeline
+
+The exact SQL queries, the six pipeline steps and the model's input and output matrices, all visible in the app.
+
+![Behind the scenes](images/behind-the-scenes.png)
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -382,7 +405,10 @@ movie-recommendation-system/
 ├── images/                    # Screenshots used in this README
 │   ├── hero.png
 │   ├── recommendations.png
-│   └── analytics.png
+│   ├── filter.png
+│   ├── catalog.png
+│   ├── analytics.png
+│   └── behind-the-scenes.png
 ├── movie_recommender_app.py   # Full pipeline: SQL, cleaning, model and Streamlit UI
 ├── eda_notebook.ipynb         # Step-by-step EDA and modelling walkthrough
 ├── requirements.txt           # Python dependencies
