@@ -22,11 +22,11 @@
     <br />
     <a href="#about-the-project"><strong>Explore the project »</strong></a>
     <br /><br />
-    <a href="https://movie-recommendation-system-rida.streamlit.app"><strong>▶ View Live Demo</strong></a>
+    <a href="https://cinewatch.streamlit.app/"><strong>▶ View Live Demo</strong></a>
     ·
-    <a href="https://github.com/RidaAlmas/movie-recommendation-system/issues/new?labels=bug">Report Bug</a>
+    <a href="https://https://github.com/RidaAlmas/cinewatch/issues/new?labels=bug">Report Bug</a>
     ·
-    <a href="https://github.com/RidaAlmas/movie-recommendation-system/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://https://github.com/RidaAlmas/cinewatch/issues/new?labels=enhancement">Request Feature</a>
   </p>
 </div>
 
@@ -605,11 +605,11 @@ Suggestions are welcome. If you have an idea that would make this better:
 **Rida Almas**
 
 - GitHub: [@RidaAlmas](https://github.com/RidaAlmas)
-- LinkedIn: [YOUR LINKEDIN URL](https://www.linkedin.com/in/YOUR-LINKEDIN-HANDLE)
-- Email: your.email@example.com
+- LinkedIn: [https://www.linkedin.com/in/rida-almas/](https://www.linkedin.com/in/rida-almas/)
+- Email: ridaalmas94@gmail.com
 
-Project link: <https://github.com/RidaAlmas/movie-recommendation-system>
-Live demo: <https://movie-recommendation-system-rida.streamlit.app>
+Project link: <https://github.com/RidaAlmas/cinewatch>
+Live demo: <https://cinewatch.streamlit.app/>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
