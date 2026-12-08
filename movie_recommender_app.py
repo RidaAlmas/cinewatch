@@ -578,7 +578,6 @@ def main():
     st.markdown(H(f"""
         <div class="marquee"><div class="bulbs">{bulbs}</div><div class="now">★ NOW SHOWING ★</div>
         <div class="title">CINEWATCH</div>
-        <div class="sub">Recommendations from real viewer ratings · SQL · Cosine Similarity · Collaborative Filtering</div>
         <div class="bulbs">{bulbs}</div></div>"""), unsafe_allow_html=True)
 
     kpis = [("Movies in the model", f"{matrix.shape[1]:,}"), ("Real viewers", f"{matrix.shape[0]:,}"),
