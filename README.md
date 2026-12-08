@@ -22,11 +22,11 @@
     <br />
     <a href="#about-the-project"><strong>Explore the project »</strong></a>
     <br /><br />
-    <a href="https://cinewatch.streamlit.app/"><strong>▶ View Live Demo</strong></a>
+  <a href="https://cinewatch.streamlit.app/"><strong>▶ View Live Demo</strong></a>
     ·
-    <a href="https://https:github.com/RidaAlmas/cinewatch/issues/new?labels=bug">Report Bug</a>
+    <a href="https://github.com/RidaAlmas/cinewatch/issues/new?labels=bug">Report Bug</a>
     ·
-    <a href="https://https:github.com/RidaAlmas/cinewatch/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://github.com/RidaAlmas/cinewatch/issues/new?labels=enhancement">Request Feature</a>
   </p>
 </div>
 
