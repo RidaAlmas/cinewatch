@@ -406,7 +406,7 @@ Follow these steps in order.
 1. **Clone the repository** (or download the ZIP from GitHub and unzip it)
 
    ```bash
-   git clone https://github.com/RidaAlmas/movie-recommendation-system.git
+   git clone https://github.com/RidaAlmas/cinewatch
    cd movie-recommendation-system
    ```
 
@@ -609,6 +609,7 @@ Suggestions are welcome. If you have an idea that would make this better:
 - Email: ridaalmas94@gmail.com
 
 Project link: <https://github.com/RidaAlmas/cinewatch>
+
 Live demo: <https://cinewatch.streamlit.app/>
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
