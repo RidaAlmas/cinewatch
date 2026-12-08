@@ -1,0 +1,17 @@
+# Secrets: NEVER commit your API key
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.ipynb_checkpoints/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Optional local copy of the MovieLens data (downloaded automatically if absent)
+data/
