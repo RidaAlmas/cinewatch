@@ -18,15 +18,15 @@
     explored, turned into an item-based collaborative filtering model that is <strong>evaluated against a
     popularity baseline</strong>, and served through a streaming-style Streamlit app: hero banner, scrolling rails,
     trailers and cast, a taste-profile builder, a watchlist, real posters, real "where to watch" data and a
-    plain-English explanation of every recommendation.
+    explanation of every recommendation.
     <br />
     <a href="#about-the-project"><strong>Explore the project »</strong></a>
     <br /><br />
     <a href="https://cinewatch.streamlit.app/"><strong>▶ View Live Demo</strong></a>
     ·
-    <a href="https://https://github.com/RidaAlmas/cinewatch/issues/new?labels=bug">Report Bug</a>
+    <a href="https://https:github.com/RidaAlmas/cinewatch/issues/new?labels=bug">Report Bug</a>
     ·
-    <a href="https://https://github.com/RidaAlmas/cinewatch/issues/new?labels=enhancement">Request Feature</a>
+    <a href="https://https:github.com/RidaAlmas/cinewatch/issues/new?labels=enhancement">Request Feature</a>
   </p>
 </div>
 
