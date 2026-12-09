@@ -256,7 +256,7 @@ ratings), 2:3 poster cards, a full-width hero banner and horizontally scrolling 
 |---|---|
 | 🎟️ **Get Recommendations** | Search any of the 1,297 films, click **Roll the Film** (or **Surprise me** for a well-rated hidden gem). A **hero banner** shows your pick with its backdrop, tagline, overview, director, ratings, streaming logos and a **▶ Watch trailer** button, plus a **top-cast** row. Below are two rails: **"Because you liked ..."** (top 5, each with a match % badge and a *Why this pick?* evidence strip) and **"More to explore"**. |
 | 🎯 **My Taste Profile** | Rate 3 to 12 films you have seen (or tap a one-click preset such as *Sci-Fi fan*) and get a **"Picked for you"** rail with "because you liked ..." explanations and a summary of your genre taste. |
-| 🍿 **Now Showing** | Rails for *Most rated*, *Highest rated* and *Best of* any genre you choose. |
+| 🍿 **Now Showing** | Rails for *Most rated*, *Highest rated* and *Hidden gems*. A genre box at the top filters every row (or choose *All genres*). |
 | 📊 **Box Office Analytics** | Genre volume and ratings, rating-scale usage, ratings per year, a leaderboard and a similarity heatmap, all from SQL. |
 | 🧪 **Model Report Card** | The offline evaluation: model vs popularity baseline, a chart, and the honest caveats. |
 | 🛠️ **Behind the Scenes** | The pipeline, the schema, the exact SQL queries, and the model's input and output matrices. |
