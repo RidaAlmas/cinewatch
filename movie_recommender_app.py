@@ -387,13 +387,16 @@ def cast_html(info: dict) -> str:
     return H(f"<div class='castrow'>{''.join(parts)}</div>")
 
 
-def rail_card(r, info: dict, region: str, tmdb_on: bool, badge=None, why=None) -> str:
+def rail_card(r, info: dict, region: str, tmdb_on: bool, badge=None, why=None, focus=None) -> str:
     """One poster card for a horizontal rail."""
     info = info or {}
     badge_html = f"<div class='badge'>{esc(badge)}</div>" if badge else ""
     trailer = info.get("trailer")
     tl = f"<a class='tl' href='{esc(trailer)}' target='_blank' rel='noopener'>▶ Trailer</a>" if trailer else ""
-    genres = ", ".join([g for g in r["genres"].split("|") if g][:2]) or "n/a"
+    gl = [g for g in r["genres"].split("|") if g]
+    if focus in gl:                      # when browsing a genre, always show that genre first
+        gl = [focus] + [g for g in gl if g != focus]
+    genres = ", ".join(gl[:3]) or "n/a"
     why_html = f"<div class='rwhy'>{why}</div>" if why else ""
     return (f"<div class='rcard'><div class='pw'><img class='poster' src='{esc(poster_src(r, info))}' loading='lazy' alt='poster'/>"
             f"{badge_html}</div><div class='rt'>{esc(r['title'])}</div>"
@@ -578,6 +581,7 @@ def main():
     st.markdown(H(f"""
         <div class="marquee"><div class="bulbs">{bulbs}</div><div class="now">★ NOW SHOWING ★</div>
         <div class="title">CINEWATCH</div>
+        <div class="sub">Recommendations from real viewer ratings · SQL · Cosine Similarity · Collaborative Filtering</div>
         <div class="bulbs">{bulbs}</div></div>"""), unsafe_allow_html=True)
 
     kpis = [("Movies in the model", f"{matrix.shape[1]:,}"), ("Real viewers", f"{matrix.shape[0]:,}"),
@@ -626,13 +630,13 @@ def main():
 
     sim = data["sims"][method]
 
-    def show_rail(rail_key, title, sub, df, infos, badge_fn=None, why_fn=None):
+    def show_rail(rail_key, title, sub, df, infos, badge_fn=None, why_fn=None, focus=None):
         """A titled, horizontally scrolling row of poster cards plus a save-to-list box."""
         if df.empty:
             return
         st.markdown(f"<div class='rail-h'>{esc(title)}<span>{esc(sub)}</span></div>", unsafe_allow_html=True)
         cards = "".join(rail_card(r, infos.get(int(r["tmdb_id"]), {}) if pd.notna(r["tmdb_id"]) else {}, region, tmdb_on,
-                                  badge_fn(r) if badge_fn else None, why_fn(r) if why_fn else None)
+                                  badge_fn(r) if badge_fn else None, why_fn(r) if why_fn else None, focus)
                         for _, r in df.iterrows())
         st.markdown(H(f"<div class='rail'>{cards}</div>"), unsafe_allow_html=True)
         st.multiselect("➕ Save to My List", df["movie_id"].tolist(), format_func=lambda m: labels[m],
@@ -774,17 +778,24 @@ def main():
     # ======================= TAB 3: NOW SHOWING ==============================
     with tab_wall:
         st.markdown("<div class='section'>Browse the catalog</div>", unsafe_allow_html=True)
-        most = catalog.head(12)
-        high = catalog[catalog["num_ratings"] >= 50].sort_values(["avg_rating", "num_ratings"], ascending=False).head(12)
-        genre_opts = sorted({g for gs in catalog["genres"] for g in gs.split("|") if g})
-        gsel = st.selectbox("Browse a genre", genre_opts, index=genre_opts.index("Sci-Fi") if "Sci-Fi" in genre_opts else 0,
-                            key="browse_genre")
-        gdf_rail = filt(catalog[catalog["num_ratings"] >= 30], "genres", lambda g: gsel in g.split("|")) \
-            .sort_values(["avg_rating", "num_ratings"], ascending=False).head(12)
-        winfos = fetch_many(tmdb_ids(most, high, gdf_rail), key) if tmdb_on else {}
-        show_rail("wall_most", "Most rated", "what viewers watch the most", most, winfos)
-        show_rail("wall_high", "Highest rated", "50+ ratings, best average score", high, winfos)
-        show_rail("wall_genre", f"Best of {gsel}", "30+ ratings, best average score", gdf_rail, winfos)
+        genre_opts = ["All genres"] + sorted({g for gs in catalog["genres"] for g in gs.split("|") if g})
+        gsel = st.selectbox("Browse a genre", genre_opts, key="browse_genre")
+        base = catalog if gsel == "All genres" else filt(catalog, "genres", lambda g: gsel in g.split("|"))
+        where = "" if gsel == "All genres" else f" in {gsel}"
+        # catalog is already ordered by number of ratings (most rated first)
+        most = base.head(12)
+        thr = 50 if (base["num_ratings"] >= 50).sum() >= 6 else R.MIN_RATINGS   # small genres: relax the cut-off
+        high = base[base["num_ratings"] >= thr].sort_values(["avg_rating", "num_ratings"], ascending=False).head(12)
+        gems = base[(base.index >= 300) & (base["avg_rating"] >= 3.6)].sort_values(
+            ["avg_rating", "num_ratings"], ascending=False).head(12)
+        winfos = fetch_many(tmdb_ids(most, high, gems), key) if tmdb_on else {}
+        st.caption(f"{len(base):,} films" + ("" if gsel == "All genres" else f" in {gsel}") + " in the model. Each row below follows the genre you pick.")
+        focus = None if gsel == "All genres" else gsel
+        show_rail("wall_most", f"Most rated{where}", "what viewers watch the most", most, winfos, focus=focus)
+        show_rail("wall_high", f"Highest rated{where}", f"{thr}+ ratings, best average score", high, winfos, focus=focus)
+        show_rail("wall_gems", f"Hidden gems{where}", "well rated, but not widely watched", gems, winfos, focus=focus)
+        if most.empty:
+            st.info("No films match that genre.")
 
     # ======================= TAB 4: ANALYTICS ================================
     with tab_stats:
