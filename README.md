@@ -98,7 +98,6 @@ stakeholders can trust?**
 - **Evaluate it honestly**: hold-out testing with precision, recall and hit rate against a popularity baseline.
 - Deliver real-time top-5 recommendations in a streaming-style Streamlit app, enriched with real posters, trailers, cast and streaming availability.
 - Handle a brand-new visitor: rate a few films and get personalised recommendations (a taste profile), with a watchlist to save the results.
-- Document the work clearly enough to walk an interviewer through every step.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
