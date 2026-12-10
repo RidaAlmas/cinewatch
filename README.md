@@ -119,7 +119,7 @@ stakeholders can trust?**
 | Data processing | Pandas, NumPy | Cleaning, reshaping, user-item matrix |
 | Machine learning | scikit-learn | Cosine similarity for collaborative filtering |
 | Visualisation | Altair | Interactive analytics and similarity heatmap |
-| Interface | Streamlit + custom CSS | Cinema-themed web app |
+| Interface | Streamlit + custom CSS | Streaming-style web app |
 | Exploration | Jupyter Notebook | Step-by-step EDA and evaluation walkthrough |
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
@@ -406,7 +406,7 @@ Follow these steps in order.
 
    ```bash
    git clone https://github.com/RidaAlmas/cinewatch
-   cd movie-recommendation-system
+   cd cinewatch
    ```
 
 2. **(Recommended) Create a virtual environment**
@@ -499,7 +499,7 @@ Never commit your API key. If you ever do, delete it in your TMDB account settin
 ## Project Structure
 
 ```text
-movie-recommendation-system/
+cinewatch/
 ├── .streamlit/
 │   ├── config.toml              # Dark cinema theme
 │   └── secrets.toml.example     # Template for your TMDB key (copy to secrets.toml, never commit)
@@ -566,7 +566,7 @@ same tested code powers both the app and the notebook. `movie_recommender_app.py
 - [ ] Automated tests and a CI workflow
 - [ ] Persistent PostgreSQL database
 
-See the [open issues](https://github.com/RidaAlmas/movie-recommendation-system/issues) for proposed features and known issues.
+See the [open issues](https://github.com/RidaAlmas/cinewatch/issues) for proposed features and known issues.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -642,4 +642,4 @@ Live demo: <https://cinewatch.streamlit.app/>
 [altair-shield]: https://img.shields.io/badge/Altair-1F77B4?style=for-the-badge
 [altair-url]: https://altair-viz.github.io/
 [license-shield]: https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge
-[license-url]: https://github.com/RidaAlmas/movie-recommendation-system/blob/main/LICENSE
+[license-url]: https://github.com/RidaAlmas/cinewatch/blob/main/LICENSE
